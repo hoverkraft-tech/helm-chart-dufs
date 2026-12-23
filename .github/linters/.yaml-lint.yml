@@ -11,5 +11,7 @@ ignore: |
   **/dufs/templates/tests/test-connection.yaml
 
 rules:
+  comments:
+    min-spaces-from-content: 1
   document-start: disable
   line-length: disable

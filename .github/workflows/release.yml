@@ -2,7 +2,7 @@
 # Prepare committed chart versions, validate the dispatched tag, then publish.
 name: Release
 
-on: # yamllint disable-line rule:truthy
+"on":
   # checkov:skip=CKV_GHA_7:Force overrides only the no-change plan, never validation or publication checks.
   workflow_dispatch:
     inputs:
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   prepare:
-    uses: hoverkraft-tech/ci-github-container/.github/workflows/prepare-chart-release.yml@a5dc1ea7c1f4c2dffc3267c5be7304d01284f2ec # 4.2.1
+    uses: hoverkraft-tech/ci-github-container/.github/workflows/prepare-chart-release.yml@0ab8fc16d79b968e7d065e4026d4c803bd066a91 # 5.0.3
     permissions:
       actions: write
       contents: write
@@ -40,8 +40,9 @@ jobs:
     uses: $/.github/workflows/__shared-ci.yml
     permissions:
       actions: read
+      code-quality: write
       contents: read
-      issues: write
+      id-token: write
       packages: read
       pull-requests: write
       security-events: write
@@ -62,14 +63,14 @@ jobs:
     steps:
       - name: Publish and sign validated archive
         id: publish
-        uses: hoverkraft-tech/ci-github-container/actions/helm/release-chart@a5dc1ea7c1f4c2dffc3267c5be7304d01284f2ec # 4.2.1
+        uses: hoverkraft-tech/ci-github-container/actions/helm/release-chart@0ab8fc16d79b968e7d065e4026d4c803bd066a91 # 5.0.3
         with:
           artifact-id: ${{ needs.validate.outputs.artifact-id }}
           archive-name: ${{ needs.validate.outputs.archive-name }}
           checksum: ${{ needs.validate.outputs.checksum }}
           oci-repository: hoverkraft-tech/charts
 
-      - uses: hoverkraft-tech/ci-github-publish/actions/release/create@bf24f894f60a3def62a8750f3964d05acb052c11 # 3.1.2
+      - uses: hoverkraft-tech/ci-github-publish/actions/release/create@6e5e8ea10078a0d4361e09c00b1490029b255c20 # 4.0.0
         with:
           tag: ${{ needs.prepare.outputs.tag }}
           target-ref: ${{ github.sha }}
